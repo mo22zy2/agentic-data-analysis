@@ -15,6 +15,7 @@ CLAUDE.md
 # Local data and graph output (never committed)
 /Parch_posey
 /graphify-out
+/tmp
 
 # Python
 __pycache__/

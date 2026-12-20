@@ -1,39 +1,37 @@
-# AI Agent Service - Demo Tasks (from scratch)
-
-## 🔒 Decisions (both, 30 min, before any code)
-- [ ] Validator = Python module inside the Agent + authoritative copy in the Executor (Core does no validation)
-- [ ] Agent runs one internal repair loop (error codes only, no data)
-- [ ] Column names and question go to the LLM as JSON data, never interpolated into prompt text
-- [ ] Python 3.12, FastAPI, Pydantic v2, pytest, ruff, mypy --strict
-- [ ] No direct pushes to main; every merge is a PR reviewed by the other person
+## Decisions (both, 30 min, before any code)
+- [x] Validator = Python module inside the Agent + authoritative copy in the Executor (Core does no validation)
+- [x] Agent runs one internal repair loop (error codes only, no data)
+- [x] Column names and question go to the LLM as JSON data, never interpolated into prompt text
+- [x] Python 3.12, FastAPI, Pydantic v2, pytest, ruff, mypy --strict
+- [x] No direct pushes to main; every merge is a PR reviewed by the other person
 
 ## T-1 · Repo setup (YOU, 45 min, blocks everything)
-- [ ] Repo + layout: `agent/ tests/ evals/ scripts/ fixtures/`
-- [ ] `pyproject.toml` with pinned deps (fastapi, uvicorn, pydantic, pytest, httpx, ruff, mypy, + your LLM SDK)
-- [ ] `ruff` + `mypy --strict` + `pytest` run with one command (`make check`)
-- [ ] CI (GitHub Actions) running `make check` on every PR
-- [ ] `.gitignore` (no `.env`, no CSVs), `.env.example` for the LLM key
-- [ ] Push; friend clones and confirms `make check` passes
+- [x] Repo + layout: `agent/ tests/ evals/ scripts/ fixtures/`
+- [x] `pyproject.toml` with pinned deps (fastapi, uvicorn, pydantic, pytest, httpx, ruff, mypy, + your LLM SDK)
+- [x] `ruff` + `mypy --strict` + `pytest` run with one command (`make check`)
+- [x] CI (GitHub Actions) running `make check` on every PR
+- [x] `.gitignore` (no `.env`, no CSVs), `.env.example` for the LLM key
+- [x] Push; friend clones and confirms `make check` passes
 
 ## T0 · Contracts (YOU, 30 min, blocker)
-- [ ] `agent/contracts.py`: Column, AgentRequest, AgentReply (`extra="forbid"`)
-- [ ] Name regex uses `\w` instead of `\p{L}`
-- [ ] `fixtures/`: ok.json, clarify.json, error.json, request_employees.json
-- [ ] `tests/test_contracts.py`: extra field rejected, bad name rejected, `ok` without code rejected
-- [ ] Freeze: tag `contracts-v1`, send to friend
+- [x] `agent/contracts.py`: Column, AgentRequest, AgentReply (`extra="forbid"`)
+- [x] Name regex uses `\w` instead of `\p{L}`
+- [x] `fixtures/`: ok.json, clarify.json, error.json, request_employees.json
+- [x] `tests/test_contracts.py`: extra field rejected, bad name rejected, `ok` without code rejected
+- [x] Freeze: tag `contracts-v1`, send to friend
 
 ## T1 · FastAPI skeleton (FRIEND, after T0)
-- [ ] `POST /analyze` + `GET /health`
+- [x] `POST /analyze` + `GET /health`
 - [ ] Typed errors: `llm_timeout`, `invalid_reply`, `validation_failed`, `bad_request`, `internal`
-- [ ] Timeout around `agent.run`
-- [ ] No stack traces in responses
-- [ ] Stubs `agent.run` until T6 lands
+- [x] Timeout around `agent.run`
+- [x] No stack traces in responses
+- [x] Stubs `agent.run` until T6 lands
 
 ## T2 · Input defense (FRIEND, after T1)
-- [ ] Reject question with email / phone / 14-digit ID (normalize Arabic-Indic digits first)
-- [ ] Dtype whitelist
-- [ ] Never echo the matched value in errors
-- [ ] Negative tests for every pattern
+- [x] Reject question with email / phone / 14-digit ID (normalize Arabic-Indic digits first)
+- [x] Dtype whitelist
+- [x] Never echo the matched value in errors
+- [x] Negative tests for every pattern
 
 ## T3 · Validator (YOU, after T0, highest risk)
 - [ ] FIRST: `tests/test_validator.py` with 1 valid + 15 malicious snippets (spec 5.3 + read_csv, `__class__`, getattr, px.data, query, lambda, comprehension, import, to_csv, column-name injection)
