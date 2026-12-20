@@ -1,0 +1,6 @@
+{
+  "status": "ok",
+  "code": "result = df.groupby('department', as_index=False)['col_002'].mean()\nfig = px.bar(result, x='department', y='col_002')",
+  "columns_used": ["department", "col_002"],
+  "clarification": null
+}

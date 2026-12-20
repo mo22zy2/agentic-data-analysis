@@ -1,0 +1,10 @@
+{
+  "row_count": 1000,
+  "columns": [
+    {"name": "department", "dtype": "object"},
+    {"name": "col_001", "dtype": "object", "role": "email"},
+    {"name": "col_002", "dtype": "float64", "role": "money"},
+    {"name": "col_003", "dtype": "object", "role": "phone"}
+  ],
+  "question": "Calculate the average col_002 for each department and visualize the results."
+}
