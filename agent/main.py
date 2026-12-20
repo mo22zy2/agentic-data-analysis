@@ -1,23 +1,45 @@
-from fastapi import FastAPI
+"""FastAPI entrypoint for the Agent service."""
 
-app = FastAPI()
+import asyncio
+from typing import Final
 
-# @app.post("/analyze")
-# async def analyze(request: AgentRequest):
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
-#     try:
-#         result = await run_agent(
-#             question=request.question,
-#             metadata=request.metadata
-#         )
+import agent.agent as agent_module
+from agent.contracts import AgentReply, AgentRequest
+from agent.errors import ServiceError
 
-#         return {
-#             "success": True,
-#             "result": result
-#         }
+AGENT_TIMEOUT_SECONDS: Final = 25.0
 
-#     except Exception as e:
-#         raise HTTPException(
-#             status_code=500,
-#             detail=str(e)
-#         )
+app = FastAPI(title="Agentic Data Analysis Agent")
+
+
+@app.get("/health")
+async def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.post("/analyze", response_model=AgentReply)
+async def analyze(request: AgentRequest) -> AgentReply:
+    try:
+        async with asyncio.timeout(AGENT_TIMEOUT_SECONDS):
+            return await agent_module.run(request)
+    except TimeoutError as exc:
+        raise ServiceError("llm_timeout") from exc
+
+
+@app.exception_handler(ServiceError)
+async def handle_service_error(request: Request, exc: ServiceError) -> JSONResponse:
+    return JSONResponse({"error": exc.code}, status_code=exc.status)
+
+
+@app.exception_handler(RequestValidationError)
+async def handle_request_validation(request: Request, exc: RequestValidationError) -> JSONResponse:
+    return JSONResponse({"error": "bad_request"}, status_code=400)
+
+
+@app.exception_handler(Exception)
+async def handle_unexpected(request: Request, exc: Exception) -> JSONResponse:
+    return JSONResponse({"error": "internal"}, status_code=500)
