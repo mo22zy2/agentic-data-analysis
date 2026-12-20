@@ -1,0 +1,25 @@
+# AI assistant tooling (local only)
+AGENTS.md
+.opencode/
+.claude/
+.cursor/
+.cursorrules
+.windsurf/
+CLAUDE.md
+
+# AI secrets / env
+.env
+.env.*
+!.env.example
+
+# Local data and graph output (never committed)
+/Parch_posey
+/graphify-out
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
