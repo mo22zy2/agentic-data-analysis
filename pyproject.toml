@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-data-analysis"
+version = "0.1.0"
+description = "Privacy-preserving agent service: masked metadata + question -> validated pandas/Plotly code"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.168.1",
+    "uvicorn==0.58.0",
+    "pydantic==2.12.5",
+    "httpx==0.28.1",
+    "openai==2.54.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "ruff==0.17.8",
+    "mypy==2.5.0",
+]
+
+[tool.setuptools]
+packages = ["agent"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
