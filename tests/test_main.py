@@ -108,3 +108,12 @@ async def test_stub_agent_is_static() -> None:
     request = AgentRequest.model_validate(_load("request_employees.json"))
     reply = await agent_module.run(request)
     assert reply.status == "clarify"
+
+
+async def test_pii_question_is_rejected(client: httpx.AsyncClient) -> None:
+    payload = _load("request_employees.json")
+    payload["question"] = "contact CANARY_9f3a@x.com"
+    response = await client.post("/analyze", json=payload)
+    assert response.status_code == 400
+    assert response.json() == {"error": "bad_request"}
+    assert "CANARY" not in response.text

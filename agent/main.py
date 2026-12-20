@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 import agent.agent as agent_module
 from agent.contracts import AgentReply, AgentRequest
 from agent.errors import ServiceError
+from agent.input_guard import check_question
 
 AGENT_TIMEOUT_SECONDS: Final = 25.0
 
@@ -23,6 +24,7 @@ async def health() -> dict[str, str]:
 
 @app.post("/analyze", response_model=AgentReply)
 async def analyze(request: AgentRequest) -> AgentReply:
+    check_question(request.question)
     try:
         async with asyncio.timeout(AGENT_TIMEOUT_SECONDS):
             return await agent_module.run(request)
